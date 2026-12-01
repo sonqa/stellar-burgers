@@ -1,6 +1,6 @@
 ﻿import { test, expect, type Page } from '@playwright/test';
 
-async function preparePage(page: Page) {
+async function preparePage(page: Page): Promise<void> {
   await page.context().addCookies([
     {
       name: 'accessToken',
@@ -80,12 +80,12 @@ test.describe('Создание заказа', () => {
 
     await page.getByRole('button', { name: 'Оформить заказ' }).click();
 
-    await expect(page.locator('#modals').getByText('Идентификатор заказа')).toBeVisible();
+    await expect(page.locator('#modals').getByRole('heading', { name: '1336', exact: true })).toBeVisible();
 
     await expect(page.getByText('Выберите булки').first()).toBeVisible();
     await expect(page.getByText('Выберите начинку')).toBeVisible();
 
     await page.locator('#modals').locator('button').first().click();
-    await expect(page.locator('#modals').getByText('Идентификатор заказа')).toBeHidden();
+    await expect(page.locator('#modals').getByRole('heading', { name: '1336', exact: true })).toBeHidden();
   });
 });
